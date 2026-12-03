@@ -12,6 +12,10 @@ id = "GO-2026-6905"
 reason = "blakesmith/ar Reader panic. GoReleaser only uses it for nfpm packages, which .goreleaser.yml does not build, and only writes archives."
 
 [[IgnoredVulns]]
+id = "GHSA-8r27-mm5g-38ww"
+reason = "GitHub advisory for the same blakesmith/ar bug as GO-2026-6905, with no alias linking the two. Same reason: the release builds no nfpm packages."
+
+[[IgnoredVulns]]
 id = "GO-2026-6225"
 reason = "ACR credential helper sends tokens to hosts containing .azurecr.io. ko only talks to ghcr.io and cgr.dev, and the release job has no Azure credentials."
 
