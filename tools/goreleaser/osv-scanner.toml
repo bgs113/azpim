@@ -1,0 +1,20 @@
+# OSV-Scanner config, also read by the OpenSSF Scorecard Vulnerabilities check.
+# This module only pins the GoReleaser version for release.yml; goreleaser-action
+# downloads the prebuilt binary, so nothing here is compiled into azpim.
+# Revisit when Dependabot bumps GoReleaser, and drop entries that no longer match.
+
+[[IgnoredVulns]]
+id = "GO-2026-5932"
+reason = "Fixed in x/crypto v0.59.0, which no longer contains the openpgp packages. OSV still matches the separate golang.org/x/crypto/openpgp entry, which has no fixed version."
+
+[[IgnoredVulns]]
+id = "GO-2026-6905"
+reason = "blakesmith/ar Reader panic. GoReleaser only uses it for nfpm packages, which .goreleaser.yml does not build, and only writes archives."
+
+[[IgnoredVulns]]
+id = "GO-2026-6225"
+reason = "ACR credential helper sends tokens to hosts containing .azurecr.io. ko only talks to ghcr.io and cgr.dev, and the release job has no Azure credentials."
+
+[[IgnoredVulns]]
+id = "GO-2026-6278"
+reason = "gorilla/websocket weak mask PRNG. The release does not open WebSocket connections, and the module is not part of azpim."
