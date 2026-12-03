@@ -1,0 +1,6 @@
+# OSV-Scanner config, also read by the OpenSSF Scorecard Vulnerabilities check.
+# Each ignore needs a reason; drop it once the advisory is fixed or starts to apply.
+
+[[IgnoredVulns]]
+id = "GO-2026-5932"
+reason = "Fixed in x/crypto v0.59.0, which no longer contains the openpgp packages (see CHANGELOG 1.4.0). OSV still matches the separate golang.org/x/crypto/openpgp entry, which has no fixed version. govulncheck reports nothing reachable."
