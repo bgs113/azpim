@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "azpim",
+  "project_id": "71ce8abf-39c3-4cd9-965e-e1430a75f823"
+}
